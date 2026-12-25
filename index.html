@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
 <title>Secuil</title>
 <meta name="description" content="Secuil, teman baca dan belajar bahasa Inggris."><meta name="theme-color" content="#f0452d">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* sticker-book look: each section owns a colour, covers are drawn art, reading stays calm */
-:root{--bg:#fff6e9;--card:#fff;--ink:#251a3d;--mute:#6d6385;--line:#efdfc9;--soft:#f3ecff;--mark:#ffe98a;--acc:#6a3df0;--on:#fff;--h1:#f0452d;--h2:#ff6fae;--coral:#e8472c;--sun:#ffc531;--grape:#7447f5;--mint:#2fd0a5;--pink:#ff86bd;--sky:#5cbcff;--sec:var(--coral);--secink:#fff;--fs:19px;--head:"Fredoka",system-ui,sans-serif;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16121f;--card:#241d33;--ink:#f3eefc;--mute:#b1a8ca;--line:#362d4b;--soft:#322a49;--mark:#5b4d10;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#16121f;--card:#241d33;--ink:#f3eefc;--mute:#b1a8ca;--line:#362d4b;--soft:#322a49;--mark:#5b4d10;color-scheme:dark}
+:root{--bg:#fff6e9;--card:#fff;--ink:#251a3d;--mute:#6d6385;--line:#efdfc9;--soft:#f3ecff;--mark:#ffe98a;--acc:#6a3df0;--on:#fff;--h1:#f0452d;--h2:#ff6fae;--coral:#e8472c;--sun:#ffc531;--grape:#7447f5;--mint:#2fd0a5;--pink:#ff86bd;--sky:#5cbcff;--sec:var(--coral);--secink:#fff;--fs:19px;--head:"Fredoka",system-ui,sans-serif;color-scheme:only light}
 [data-s=lirik]{--sec:var(--grape);--secink:#fff}[data-s=vocab]{--sec:var(--mint);--secink:#06261d}[data-s=game]{--sec:var(--sun);--secink:#2b1c00}
 *{box-sizing:border-box}body{margin:0;background:var(--bg) radial-gradient(var(--line) 1.6px,transparent 1.7px) 0 0/22px 22px;color:var(--ink);font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
 main{max-width:920px;margin:0 auto;padding:14px 14px 120px}
@@ -43,8 +41,8 @@ button.big{height:116px;border-radius:30px;text-align:left;position:relative;ove
 button.tile{background:none;box-shadow:none;border-radius:16px;padding:0;text-align:left;display:block;min-width:0}
 .tile b{display:block;margin-top:9px;font:600 15px/1.25 var(--head)}.tile small{color:var(--mute)}
 .scroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px}.scroll>*{flex:0 0 134px;scroll-snap-align:start}
-.now{display:flex;gap:18px;align-items:center;border-radius:32px;padding:20px 18px;margin-top:22px;color:#fff;background:#2b2170;position:relative;overflow:hidden}
-.now>.deco{position:absolute;inset:0;width:100%;height:100%}.now>.cover{position:relative;width:104px;flex:none;transform:rotate(-6deg)}.now>.cover span{font-size:13px}.now>div:last-child{flex:1;min-width:0;position:relative}.now .bar{background:rgba(255,255,255,.25)}.now .bar i{background:var(--sun)}
+.now{display:flex;gap:18px;align-items:center;border-radius:32px;padding:20px 18px;margin-top:22px;color:var(--ink);background:#ffe1ec;position:relative;overflow:hidden}
+.now>.deco{position:absolute;inset:0;width:100%;height:100%}.now>.cover{position:relative;width:104px;flex:none;transform:rotate(-6deg)}.now>.cover span{font-size:13px}.now>div:last-child{flex:1;min-width:0;position:relative}.now .bar{background:#fff}.now .bar i{background:var(--coral)}
 .sechead{position:relative;overflow:hidden;border-radius:32px;background:var(--sec);color:var(--secink);padding:20px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}
 .sechead>svg{position:absolute;right:14px;top:50%;margin-top:-52px;width:104px;height:104px;transform:rotate(10deg)}.sechead>*:not(svg){position:relative}.sechead button{background:#fff;color:#251a3d}
 .hero{position:relative;overflow:hidden;border-radius:36px;padding:16px;text-align:center}.hero>.deco{position:absolute;inset:0;width:100%;height:100%}.hero>*:not(.deco){position:relative}
@@ -65,8 +63,8 @@ button.ok{background:#17804a;color:#fff}button.no{background:#b9322c;color:#fff}
 .menu{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 button.game{display:flex;align-items:center;gap:14px;border-radius:30px;text-align:left;padding:18px 16px;background:var(--c);color:var(--ci);box-shadow:0 6px 0 rgba(0,0,0,.16)}.game svg{width:70px;height:70px;flex:none;transform:rotate(-7deg)}.game b{display:block;font:600 21px var(--head)}
 .flash{min-height:240px;display:grid;place-items:center;text-align:center;white-space:pre-wrap;background:var(--grape);color:#fff;font:600 24px/1.4 var(--head)}
-nav{position:fixed;left:10px;right:10px;bottom:10px;max-width:560px;margin:auto;background:#251a3d;border-radius:32px;box-shadow:0 10px 28px rgba(20,5,45,.35);display:flex;justify-content:center;gap:3px;padding:7px;z-index:2}
-nav button{flex:1;background:none;color:#d6cdee;box-shadow:none;padding:6px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:24px}nav button.on{background:var(--c);color:var(--ci)}
+nav{position:fixed;left:10px;right:10px;bottom:10px;max-width:560px;margin:auto;background:#fff;border-radius:32px;box-shadow:0 8px 26px rgba(60,30,90,.18),inset 0 0 0 1px var(--line);display:flex;justify-content:center;gap:3px;padding:7px;z-index:2}
+nav button{flex:1;background:none;color:var(--mute);box-shadow:none;padding:6px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:24px}nav button.on{background:var(--c);color:var(--ci)}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #fab{position:fixed;right:16px;bottom:92px;z-index:3}
 .pep{background:var(--soft)}.pep .en{font:600 22px/1.3 var(--head);margin:4px 0 2px;text-wrap:balance}.pep .en+p{margin:0 0 12px}.pep [role=status]:empty{display:none}
@@ -86,11 +84,9 @@ const kv=(mode,fn)=>DB.then(d=>new Promise((ok,no)=>{const t=d.transaction('kv',
 const prefs=Object.assign({fs:19,rate:1,look:'permen',name:'Baginda Ratu'},ls.get('sc_prefs'));
 let view='home',cur=null,idx=0,kind='baca',speaking=false,msg='',warn='',q='',armed='',sel=null,form={},editId=null,back='vocab',g=null,openLine='',filter='Semua',file=null,preview='',busy=false;
 const shown=new Set();
-const SKINS={permen:{n:'Permen',h1:'#f0452d',h2:'#ff6fae',a:'#6a3df0',d:'#b79dff'},senja:{n:'Senja',h1:'#d93a12',h2:'#ff9d1f',a:'#b8300c',d:'#ff9d7e'},matcha:{n:'Matcha',h1:'#146b47',h2:'#52bd73',a:'#146b47',d:'#8fdcaa'},anggur:{n:'Anggur',h1:'#46209c',h2:'#9a66f5',a:'#5b2da0',d:'#c3abff'},marun:{n:'Marun',h1:'#5e1224',h2:'#c0455c',a:'#7d1f33',d:'#f0a0ae'}};
-const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
-function paint(){const s=SKINS[prefs.look]||SKINS.permen,st=document.documentElement.style,d=dark();
- st.setProperty('--h1',s.h1);st.setProperty('--h2',s.h2);st.setProperty('--acc',d?s.d:s.a);st.setProperty('--on',d?'#1b1230':'#fff');st.setProperty('--fs',prefs.fs+'px')}
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributeFilter:['data-theme']});
+const SKINS={permen:{n:'Permen',h1:'#f0452d',h2:'#ff6fae',a:'#6a3df0'},senja:{n:'Senja',h1:'#d93a12',h2:'#ff9d1f',a:'#b8300c'},matcha:{n:'Matcha',h1:'#146b47',h2:'#52bd73',a:'#146b47'},anggur:{n:'Anggur',h1:'#46209c',h2:'#9a66f5',a:'#5b2da0'},marun:{n:'Marun',h1:'#5e1224',h2:'#c0455c',a:'#7d1f33'}};
+function paint(){const s=SKINS[prefs.look]||SKINS.permen,st=document.documentElement.style;
+ st.setProperty('--h1',s.h1);st.setProperty('--h2',s.h2);st.setProperty('--acc',s.a);st.setProperty('--on','#fff');st.setProperty('--fs',prefs.fs+'px')}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -198,7 +194,7 @@ baca(){return V.shelf('baca','Rak Buku','Tambah bacaan')},lirik(){return V.shelf
 shelf(k,t,a){const l=list(k);return`${shead(k,t,l.length+(k==='lirik'?' lagu<div class="cheer">Nyanyi sambil pintar: cari satu slang hari ini.</div>':' bacaan<div class="cheer">Satu key point dulu, sisanya nyusul. Semangat!</div>'),`<button data-add="${k}">+ ${a}</button>`)}${l.length?`<input id="s" placeholder="Cari judul atau nama" aria-label="Cari"><div class="grid">${l.map(tile).join('')}</div>`:`<div class="card" style="text-align:center"><div class="bob">${cuil(120)}</div><p>${k==='lirik'?'Belum ada lagu. Tempel lirik favoritmu, lalu bedah slang dan kiasannya.':'Rak masih kosong. Salin teks bacaanmu, lalu tambahkan di sini.'}</p></div>`}`},
 add(){const d=ls.get('sc_draft_'+kind)||{},L=kind==='lirik';return`${head(L?'Tambah lirik':'Tambah bacaan',kind)}<div class="card"><label for="t">Judul</label><input id="t" value="${esc(d.t)}"><label for="a">${L?'Penyanyi':'Penulis'} (boleh kosong)</label><input id="a" value="${esc(d.a)}"><label for="cv">Gambar cover (boleh kosong)</label><input id="cv" type="file" accept="image/*">${preview?`<img src="${preview}" alt="Pratinjau cover" style="width:110px;border-radius:12px;display:block;margin-bottom:12px">`:''}<label for="x">Tempel ${L?'lirik':'teks'} di sini</label><textarea id="x" rows="13">${esc(d.x)}</textarea><p class="mute">${L?'Beri baris kosong antar bait.':'Baris "Key point 1" atau berawalan # jadi poin baru. Tanpa itu, teks dibagi otomatis.'}</p><button class="pri" data-act="add" ${busy?'disabled':''}>Simpan ke rak</button>${status()}</div>`},
 detail(){const b=books[cur],L=isSong(b),p=L?null:prog(b),mins=Math.max(1,Math.round(words(b.text).length/180));
- return`<div class="hero" style="background:${pal(b)[2]}">${DECO}<div class="row"><button data-go="${L?'lirik':'baca'}">Kembali</button><button data-act="fav" aria-pressed="${!!b.fav}">${b.fav?'★ Favorit':'☆ Favorit'}</button></div>${cover(b)}<label class="btn" for="cv2">Ganti cover</label><input id="cv2" type="file" accept="image/*" hidden></div>${status()}
+ return`<div class="hero" style="background:color-mix(in srgb,${pal(b)[0]} 26%,#fff)">${DECO}<div class="row"><button data-go="${L?'lirik':'baca'}">Kembali</button><button data-act="fav" aria-pressed="${!!b.fav}">${b.fav?'★ Favorit':'☆ Favorit'}</button></div>${cover(b)}<label class="btn" for="cv2">Ganti cover</label><input id="cv2" type="file" accept="image/*" hidden></div>${status()}
  <div style="text-align:center"><h1>${esc(b.title)}</h1><div class="mute">${esc(b.author||'')}</div>${L?'':`<div class="bar" style="max-width:280px;margin:12px auto"><i style="width:${p.pc}%"></i></div><small class="mute">${p.pc}% selesai</small>`}</div>
  <div class="two"><div class="card stat" style="--c:var(--sun);--ci:#2b1c00"><span>${L?'Bait':'Key points'}</span><div class="num">${L?stanzas(b).length:p.n}</div></div><div class="card stat" style="--c:var(--sky);--ci:#04263f"><span>${L?'Kata':'Waktu baca'}</span><div class="num">${L?words(b.text).length:mins+' menit'}</div></div></div>
  ${L?'':`<div class="card"><b>Isinya</b><p>${esc(sec(b)[0].p.join(' ').slice(0,220))}${sec(b)[0].p.join(' ').length>220?'…':''}</p></div>`}
