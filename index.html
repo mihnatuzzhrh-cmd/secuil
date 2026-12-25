@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secuil</title>
+<meta name="description" content="Secuil, teman baca dan belajar bahasa Inggris."><meta name="theme-color" content="#f0452d">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* sticker-book look: each section owns a colour, covers are drawn art, reading stays calm */
+:root{--bg:#fff6e9;--card:#fff;--ink:#251a3d;--mute:#6d6385;--line:#efdfc9;--soft:#f3ecff;--mark:#ffe98a;--acc:#6a3df0;--on:#fff;--h1:#f0452d;--h2:#ff6fae;--coral:#e8472c;--sun:#ffc531;--grape:#7447f5;--mint:#2fd0a5;--pink:#ff86bd;--sky:#5cbcff;--sec:var(--coral);--secink:#fff;--fs:19px;--head:"Fredoka",system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16121f;--card:#241d33;--ink:#f3eefc;--mute:#b1a8ca;--line:#362d4b;--soft:#322a49;--mark:#5b4d10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16121f;--card:#241d33;--ink:#f3eefc;--mute:#b1a8ca;--line:#362d4b;--soft:#322a49;--mark:#5b4d10;color-scheme:dark}
+[data-s=lirik]{--sec:var(--grape);--secink:#fff}[data-s=vocab]{--sec:var(--mint);--secink:#06261d}[data-s=game]{--sec:var(--sun);--secink:#2b1c00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg) radial-gradient(var(--line) 1.6px,transparent 1.7px) 0 0/22px 22px;color:var(--ink);font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:14px 14px 120px}
+h1,h2{font-family:var(--head);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:30px}h2{font-size:21px;margin:24px 0 10px}p{margin:8px 0}
+button,.btn{font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 3px 0 rgba(40,15,70,.14),inset 0 0 0 1px var(--line);transition:transform .12s}
+button:active{transform:scale(.95)}button:disabled{opacity:.4}
+button.pri{background:var(--acc);color:var(--on);box-shadow:0 4px 0 rgba(0,0,0,.22)}button.pop{background:var(--sun);color:#2b1c00;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{font-weight:700;font-size:13px}
+input,textarea,select{width:100%;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:4px 0 12px}
+[hidden]{display:none!important}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between;flex-wrap:nowrap}.mute{color:var(--mute)}
+.card{background:var(--card);border-radius:28px;padding:16px;box-shadow:0 8px 24px rgba(60,30,90,.09);margin-top:12px}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--sec);border-radius:9px}
+.seg{display:flex;gap:4px;margin:10px 0}.seg i{flex:1;height:8px;border-radius:9px;background:var(--line)}.seg i.f{background:var(--sec)}
+.banner{position:relative;overflow:hidden;border-radius:36px;padding:22px 18px 42px;background:linear-gradient(130deg,var(--h1),var(--h2));color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.banner h1{font-size:33px;text-shadow:0 2px 0 rgba(0,0,0,.18)}.banner>*{position:relative}.banner>.deco{position:absolute;inset:0;width:100%;height:100%}
+.bubble{display:inline-block;background:#fff;color:#251a3d;border-radius:18px 18px 4px 18px;padding:8px 13px;font-weight:700;font-size:13px;margin-top:10px}
+.bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.week{display:flex;justify-content:space-between;gap:4px;margin-top:10px;text-align:center;font-size:11px}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 2px;font-weight:700}.dot.on{background:var(--coral);color:#fff;transform:rotate(-8deg) scale(1.08)}
+.lift{margin:-28px 8px 0;position:relative}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+button.big{height:116px;border-radius:30px;text-align:left;position:relative;overflow:hidden;padding:14px 16px;background:var(--c);color:var(--ci);display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.16);font-weight:700;font-size:12px}
+.big b,.num{font:600 24px var(--head)}.big svg{position:absolute;right:-6px;bottom:-8px;width:76px;height:76px;transform:rotate(-10deg)}
+.cover{aspect-ratio:2/3;width:100%;border-radius:6px 16px 16px 6px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:11px 9px 9px 15px;text-align:left;box-shadow:0 12px 22px rgba(40,15,70,.3);overflow-wrap:anywhere}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover span{position:relative;font:600 17px/1.08 var(--head)}.cover em{position:relative;font:700 10px "Plus Jakarta Sans",sans-serif;background:rgba(255,255,255,.9);color:#251a3d;border-radius:9px;padding:2px 7px;align-self:flex-start}
+.cover::after{content:"";position:absolute;top:0;bottom:0;left:0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.3),transparent)}
+.cover.sq{aspect-ratio:1;border-radius:22px;padding:11px}.cover.sq::after{display:none}
+.grid{display:grid;gap:20px 14px;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));margin-top:6px}
+button.tile{background:none;box-shadow:none;border-radius:16px;padding:0;text-align:left;display:block;min-width:0}
+.tile b{display:block;margin-top:9px;font:600 15px/1.25 var(--head)}.tile small{color:var(--mute)}
+.scroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px}.scroll>*{flex:0 0 134px;scroll-snap-align:start}
+.now{display:flex;gap:18px;align-items:center;border-radius:32px;padding:20px 18px;margin-top:22px;color:#fff;background:#2b2170;position:relative;overflow:hidden}
+.now>.deco{position:absolute;inset:0;width:100%;height:100%}.now>.cover{position:relative;width:104px;flex:none;transform:rotate(-6deg)}.now>.cover span{font-size:13px}.now>div:last-child{flex:1;min-width:0;position:relative}.now .bar{background:rgba(255,255,255,.25)}.now .bar i{background:var(--sun)}
+.sechead{position:relative;overflow:hidden;border-radius:32px;background:var(--sec);color:var(--secink);padding:20px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}
+.sechead>svg{position:absolute;right:14px;top:50%;margin-top:-52px;width:104px;height:104px;transform:rotate(10deg)}.sechead>*:not(svg){position:relative}.sechead button{background:#fff;color:#251a3d}
+.hero{position:relative;overflow:hidden;border-radius:36px;padding:16px;text-align:center}.hero>.deco{position:absolute;inset:0;width:100%;height:100%}.hero>*:not(.deco){position:relative}
+.hero .cover{width:min(188px,56%);margin:14px auto 12px;transform:rotate(-3deg)}.hero .row{justify-content:space-between}.hero button,.hero label.btn{background:#fff;color:#251a3d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--c);color:var(--ci)}
+.read{font:400 var(--fs)/1.75 Literata,serif;max-width:65ch;margin:12px auto 0}
+.read p{margin:0 0 6px;white-space:pre-wrap;border-radius:6px}.read p.hl{background:var(--mark)}
+.tr{font:500 .85em/1.6 "Plus Jakarta Sans",sans-serif;color:var(--mute);background:var(--soft);border-radius:16px;padding:10px 12px;margin:4px 0 14px;white-space:pre-wrap}
+.tools{margin:0 0 20px;font-family:"Plus Jakarta Sans",sans-serif}.tools button,.tools a{font-size:12px;padding:6px 11px}
+.ln{padding:6px 10px;border-radius:14px;cursor:pointer;font:400 var(--fs)/1.6 Literata,serif}.ln.open{background:var(--soft);box-shadow:inset 4px 0 0 var(--grape)}.stanza{margin-bottom:18px}
+.badge{display:inline-block;font-size:11px;font-weight:700;background:rgba(255,255,255,.75);color:#251a3d;border-radius:99px;padding:3px 10px}
+.vgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:6px}
+.card.vc{margin:0;background:var(--c);color:var(--ci);position:relative;overflow:hidden}.vc button{background:rgba(255,255,255,.88);color:#251a3d}
+.chips button{padding:9px 13px}button.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border-radius:22px;margin:10px 0;padding:13px 14px}
+.opt i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#251a3d;font-style:normal}
+button.ok{background:#17804a;color:#fff}button.no{background:#b9322c;color:#fff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.menu{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+button.game{display:flex;align-items:center;gap:14px;border-radius:30px;text-align:left;padding:18px 16px;background:var(--c);color:var(--ci);box-shadow:0 6px 0 rgba(0,0,0,.16)}.game svg{width:70px;height:70px;flex:none;transform:rotate(-7deg)}.game b{display:block;font:600 21px var(--head)}
+.flash{min-height:240px;display:grid;place-items:center;text-align:center;white-space:pre-wrap;background:var(--grape);color:#fff;font:600 24px/1.4 var(--head)}
+nav{position:fixed;left:10px;right:10px;bottom:10px;max-width:560px;margin:auto;background:#251a3d;border-radius:32px;box-shadow:0 10px 28px rgba(20,5,45,.35);display:flex;justify-content:center;gap:3px;padding:7px;z-index:2}
+nav button{flex:1;background:none;color:#d6cdee;box-shadow:none;padding:6px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:24px}nav button.on{background:var(--c);color:var(--ci)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fab{position:fixed;right:16px;bottom:92px;z-index:3}
+.pep{background:var(--soft)}.pep .en{font:600 22px/1.3 var(--head);margin:4px 0 2px;text-wrap:balance}.pep .en+p{margin:0 0 12px}.pep [role=status]:empty{display:none}
+.cheer{font-weight:700;margin-top:4px}.cheer.mid{text-align:center;margin:18px 0 8px;color:var(--acc)}.sechead>div{padding-right:112px}
+.banner h1{font-size:clamp(27px,8vw,33px)}.banner .bob svg{width:clamp(88px,26vw,108px);height:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="app"><h1>Secuil</h1><p class="mute">Membuka rak…</p></main>
+<button id="fab" class="pop" hidden>+ Simpan ke Vocab</button>
+<nav id="nav"></nav>
+<script>
+const $=i=>document.getElementById(i),app=$('app'),nav=$('nav'),fab=$('fab');
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let books={},vocab={},stats={days:{},goal:3};
+const DB=new Promise((ok,no)=>{const r=indexedDB.open('secuil',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const kv=(mode,fn)=>DB.then(d=>new Promise((ok,no)=>{const t=d.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)}));
+const prefs=Object.assign({fs:19,rate:1,look:'permen',name:'Baginda Ratu'},ls.get('sc_prefs'));
+let view='home',cur=null,idx=0,kind='baca',speaking=false,msg='',warn='',q='',armed='',sel=null,form={},editId=null,back='vocab',g=null,openLine='',filter='Semua',file=null,preview='',busy=false;
+const shown=new Set();
+const SKINS={permen:{n:'Permen',h1:'#f0452d',h2:'#ff6fae',a:'#6a3df0',d:'#b79dff'},senja:{n:'Senja',h1:'#d93a12',h2:'#ff9d1f',a:'#b8300c',d:'#ff9d7e'},matcha:{n:'Matcha',h1:'#146b47',h2:'#52bd73',a:'#146b47',d:'#8fdcaa'},anggur:{n:'Anggur',h1:'#46209c',h2:'#9a66f5',a:'#5b2da0',d:'#c3abff'},marun:{n:'Marun',h1:'#5e1224',h2:'#c0455c',a:'#7d1f33',d:'#f0a0ae'}};
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+function paint(){const s=SKINS[prefs.look]||SKINS.permen,st=document.documentElement.style,d=dark();
+ st.setProperty('--h1',s.h1);st.setProperty('--h2',s.h2);st.setProperty('--acc',d?s.d:s.a);st.setProperty('--on',d?'#1b1230':'#fff');st.setProperty('--fs',prefs.fs+'px')}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributeFilter:['data-theme']});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=s=>String(s||'').trim().split(/\s+/).filter(Boolean);
+const sec=b=>{const out=[];let s={t:'',p:[]};const push=()=>{if(s.p.length)out.push(s);s={t:'',p:[]}};
+ for(const raw of b.text.split(/\n+/)){const l=raw.trim();if(!l)continue;
+  if(/^(#+\s|---|(key ?point|poin|insight|chapter|bab|introduction|pendahuluan|final summary|kesimpulan)\b.{0,60}$)/i.test(l)){push();s.t=l.replace(/^(#+\s*|-+\s*)/,'')}
+  else{if(!s.t&&s.p.join('').length+l.length>900)push();s.p.push(l)}}
+ push();return out.length?out:[{t:'',p:[b.text]}]};
+const stanzas=b=>b.text.split(/\n\s*\n/).map(s=>s.split('\n').map(l=>l.trim()).filter(Boolean)).filter(a=>a.length);
+const isSong=b=>b?.kind==='lirik';
+const list=k=>Object.entries(books).filter(([,b])=>isSong(b)===(k==='lirik')).sort((a,b)=>(b[1].last||b[1].at)-(a[1].last||a[1].at));
+const src=c=>/^(data:image\/|blob:)/.test(c)?c:'';
+const hash=t=>[...String(t)].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7);
+const PAL=[['#e8472c','#ffc531','#7a1f4a','#fff'],['#2b2a7c','#ff86bd','#ffc531','#fff'],['#0f8f72','#ffe9a8','#08503f','#fff'],['#ffc531','#ff6a3d','#7447f5','#2b1c00'],['#7447f5','#5ff0cd','#ffc2e2','#fff'],['#ff86bd','#5b1e70','#ffe66b','#2f0a3a'],['#1f7ad1','#bfeaff','#ffb02e','#fff']];
+const look=b=>b.look??Object.values(books).filter(x=>x.at<b.at).length;
+const pal=b=>PAL[look(b)%PAL.length];
+function art(b){const[,x,y]=pal(b);
+ if(isSong(b))return`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="68" cy="66" r="44" fill="#1b1328"/><g fill="none" stroke="#fff" opacity=".18"><circle cx="68" cy="66" r="35"/><circle cx="68" cy="66" r="27"/></g><circle cx="68" cy="66" r="16" fill="${x}"/><circle cx="68" cy="66" r="3.5" fill="#fff"/><path d="M14 80V58l18-4v21" fill="none" stroke="${y}" stroke-width="4"/><circle cx="10" cy="80" r="6" fill="${y}"/><circle cx="28" cy="75" r="6" fill="${y}"/></svg>`;
+ const m=[`<circle cx="64" cy="82" r="30" fill="${x}"/><path d="M0 108Q30 78 62 108T100 100V150H0Z" fill="${y}"/><path d="M0 132Q40 108 100 134V150H0Z" fill="${x}"/>`,
+ [50,38,26,14].map((r,i)=>`<path d="M${50-r} 150V${112}a${r} ${r} 0 0 1 ${2*r} 0V150Z" fill="${i%2?y:x}"/>`).join(''),
+ `<circle cx="28" cy="86" r="22" fill="${x}"/><rect x="48" y="84" width="40" height="40" rx="8" transform="rotate(18 68 104)" fill="${y}"/><path d="M18 142L42 102l24 40Z" fill="#fff" opacity=".85"/><circle cx="82" cy="62" r="9" fill="${y}"/>`,
+ [0,1,2,3].map(i=>`<path d="M-5 ${74+i*21}q18-20 36 0t36 0t38 0v13q-19 20-38 0t-36 0t-36 0Z" fill="${i%2?y:x}"/>`).join(''),
+ `<circle cx="66" cy="88" r="27" fill="${x}"/><circle cx="78" cy="78" r="23" fill="${pal(b)[0]}"/><path d="M22 66l4 10 10 4-10 4-4 10-4-10-10-4 10-4ZM40 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="${y}"/><path d="M0 136q50-22 100 0v14H0Z" fill="${x}"/>`,
+ `<path d="M50 150V76" stroke="${y}" stroke-width="5"/><path d="M50 106Q16 108 14 76q34-4 36 30ZM50 94q34 4 38-30-36-6-38 30Z" fill="${x}"/><circle cx="50" cy="70" r="11" fill="${y}"/><path d="M24 150l6-22h40l6 22Z" fill="${y}"/>`][(look(b)+4)%6];
+ return`<svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${m}</svg>`}
+const cover=b=>{const c=pal(b);return`<div class="cover ${isSong(b)?'sq':''}" style="background:${c[0]};color:${c[3]}">${b.cover?`<img src="${esc(src(b.cover))}" alt="Cover ${esc(b.title)}">`:`${art(b)}<span>${esc(b.title)}</span>${b.author?`<em>${esc(b.author)}</em>`:'<i></i>'}`}</div>`};
+const ICON={baca:'<path d="M5 18c13-6 24-5 35 3 11-8 22-9 35-3v46c-13-5-24-4-35 4-11-8-22-9-35-4Z" fill="#fff"/><path d="M40 21v47" stroke="#251a3d" stroke-width="3"/><path d="M13 30q10-3 19 2M13 42q10-3 19 2M48 32q9-5 19-2M48 44q9-5 19-2" stroke="#e8472c" stroke-width="4" fill="none" stroke-linecap="round"/>',
+lirik:'<circle cx="42" cy="42" r="33" fill="#1b1328"/><circle cx="42" cy="42" r="23" fill="none" stroke="#fff" opacity=".25"/><circle cx="42" cy="42" r="13" fill="#ff86bd"/><circle cx="42" cy="42" r="3" fill="#fff"/><path d="M62 42V8l14 8" stroke="#ffc531" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="56" cy="43" r="7" fill="#ffc531"/>',
+vocab:'<path d="M8 10h48a7 7 0 0 1 7 7v22a7 7 0 0 1-7 7H28L14 58V46H8Z" fill="#fff"/><path d="M36 36h34a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-3v10L55 66H36Z" fill="#7447f5"/><text x="14" y="36" font-size="24" font-weight="700" fill="#251a3d">Aa</text><path d="M46 49h22M46 57h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+game:'<rect x="10" y="22" width="46" height="46" rx="12" fill="#fff" transform="rotate(-9 33 45)"/><g fill="#251a3d"><circle cx="21" cy="37" r="5"/><circle cx="33" cy="45" r="5"/><circle cx="45" cy="53" r="5"/></g><rect x="46" y="8" width="28" height="28" rx="8" fill="#e8472c" transform="rotate(14 60 22)"/><circle cx="60" cy="22" r="4.5" fill="#fff"/>',
+quiz:'<circle cx="40" cy="38" r="32" fill="#fff"/><path d="M24 62L12 76l26-8Z" fill="#fff"/><text x="40" y="56" text-anchor="middle" font-size="50" font-weight="700" fill="#7447f5">?</text>',
+match:'<rect x="4" y="12" width="34" height="42" rx="9" fill="#fff" transform="rotate(-10 21 33)"/><rect x="42" y="28" width="34" height="42" rx="9" fill="#251a3d" transform="rotate(10 59 49)"/><path d="M24 36q16-10 30 12" stroke="#ffc531" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="24" cy="36" r="6" fill="#ffc531"/><circle cx="55" cy="49" r="6" fill="#ffc531"/>',
+arrange:'<rect x="6" y="46" width="32" height="24" rx="7" fill="#7447f5"/><rect x="42" y="46" width="32" height="24" rx="7" fill="#e8472c"/><rect x="24" y="14" width="34" height="24" rx="7" fill="#fff" transform="rotate(-12 41 26)"/>',
+cards:'<rect x="20" y="10" width="44" height="56" rx="9" fill="#ff86bd" transform="rotate(12 42 38)"/><rect x="14" y="16" width="44" height="56" rx="9" fill="#fff" transform="rotate(-6 36 44)"/><path d="M36 30l4 9 10 1-8 7 2 10-8-5-9 5 2-10-7-7 10-1Z" fill="#ffc531"/>'};
+const icon=k=>`<svg viewBox="0 0 80 80" aria-hidden="true">${ICON[k]}</svg>`;
+const DECO='<svg class="deco" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".2"><circle cx="360" cy="14" r="60"/><circle cx="30" cy="196" r="46"/></g><path d="M170 24l5 13 13 5-13 5-5 13-5-13-13-5 13-5ZM374 138l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#ffe66b"/><path d="M196 166q12-16 24 0t24 0t24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>';
+const shead=(k,t,sub,btn='')=>`<div class="sechead">${icon(k)}<div><h1>${t}</h1><div>${sub}</div></div>${btn}</div>`;
+const prog=b=>{const n=sec(b).length,d=Math.min(n,Object.keys(b.done||{}).length);return{n,d,pc:Math.round(d/n*100)}};
+const tile=([id,b])=>`<button class="tile" data-open="${id}" data-title="${esc((b.title+' '+(b.author||'')).toLowerCase())}">${cover(b)}<b>${esc(b.title)}</b><small>${b.fav?'★ ':''}${esc(b.author||(isSong(b)?'Lagu':'Buku'))}${isSong(b)?'':` · ${prog(b).pc}%`}</small></button>`;
+const cuil=w=>`<svg viewBox="44 32 128 136" width="${w}" style="flex:none" role="img" aria-label="Cuil si cangkir cerita"><path d="M136 108h6a18 18 0 0 1 0 36h-10" fill="none" stroke="#1f6f55" stroke-width="18" stroke-linecap="round"/><path d="M136 108h6a18 18 0 0 1 0 36h-10" fill="none" stroke="#fff1d6" stroke-width="10" stroke-linecap="round"/><g stroke="#1f6f55" stroke-width="4" stroke-linejoin="round"><path d="M56 100H136V134a28 28 0 0 1-28 28H84a28 28 0 0 1-28-28Z" fill="#fff1d6"/><path d="M54 46Q76 38 96 52Q116 38 138 46V80Q116 72 96 86Q76 72 54 80Z" fill="#ffc531"/><path d="M96 52v34"/></g><g fill="none" stroke="#2b1c14" stroke-width="4" stroke-linecap="round"><path d="M72 119q7-9 14 0M106 119q7-9 14 0"/><path d="M90 126q6 7 12 0"/></g><g fill="#e8674a"><circle cx="69" cy="129" r="6" opacity=".55"/><circle cx="123" cy="129" r="6" opacity=".55"/><path d="M96 156c-12-7-11-15-5-15q3 0 5 4q2-4 5-4c6 0 7 8-5 15Z"/></g></svg>`;
+// kalimat penyemangat (buatan sendiri, bukan kutipan lirik)
+const PEPS=[['One page today is still progress.','Satu halaman hari ini tetap kemajuan.'],['Your favorite song can teach you English.','Lagu favoritmu bisa jadi guru bahasa Inggrismu.'],['Read slowly. Understanding beats speed.','Baca pelan saja. Paham lebih penting daripada cepat.'],['One song, one new phrase.','Satu lagu, satu frasa baru.'],['Every new word is a tiny win.','Setiap kata baru itu kemenangan kecil.'],['Sing it first, then find out what it means.','Nyanyikan dulu, lalu cari tahu maksudnya.'],['You can miss a word and still get the story.','Ada kata yang belum tahu? Ceritanya tetap bisa kamu tangkap.'],['Humming today, singing clearly tomorrow.','Hari ini masih bergumam, besok nyanyinya sudah jelas.'],['Small sips, whole stories.','Diseruput sedikit-sedikit, lama-lama tamat.'],['Listen for the slang. That is the fun part.','Dengarkan slangnya, di situ serunya.']];
+let pepI=Math.random()*PEPS.length|0;
+function streak(){let n=0,d=new Date();if(!stats.days[day(d)])d.setDate(d.getDate()-1);while(stats.days[day(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function saved(){kv('readwrite',o=>o.put({books,vocab,stats},'all')).catch(()=>{warn='Gagal menyimpan. Cek ruang penyimpanan HP.';render()})}
+function put(){saved()}
+function del(id){delete books[id];delete vocab[id];saved()}
+function saveStats(){saved()}
+function stop(){speaking=false;window.speechSynthesis&&speechSynthesis.cancel()}
+async function say(text){stop();if(!window.speechSynthesis){msg='Suara tidak tersedia di browser ini.';return render()}
+ speaking=true;const mine=say.n=(say.n||0)+1;render();
+ const parts=(text.match(/[^.!?\n]+[.!?]*/g)||[text]).flatMap(x=>x.match(/.{1,200}(\s|$)|.{1,200}/g)||[]);
+ for(const p of parts){if(!speaking||mine!==say.n)break;await new Promise(ok=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-US';u.rate=prefs.rate;u.onend=u.onerror=ok;speechSynthesis.speak(u)})}
+ if(mine===say.n){speaking=false;render()}}
+async function ask(prompt){if(!prefs.key)throw 0;
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':prefs.key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+ if(!r.ok)throw r.status;const t=(await r.json()).candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();if(!t)throw 0;return t}
+const aiErr=()=>prefs.key?'Gemini belum bisa dihubungi. Cek internet, kunci, atau kuotanya.':'Isi kunci Gemini dulu di Beranda → Progres & tema. Sementara itu pakai Google Translate.';
+async function cached(key,prompt){const id=cur,b=books[id];b.tr=b.tr||{};const k=id+':'+key;
+ if(b.tr[key]){shown.has(k)?shown.delete(k):shown.add(k);msg='';return render()}
+ msg='Sebentar, Cuil lagi mikir…';render();
+ try{const out=await ask(prompt);if(books[id]){books[id].tr={...books[id].tr,[key]:out};put(id);shown.add(k)}msg=''}
+ catch{msg=aiErr()}render()}
+const trPrompt=t=>'Terjemahkan ke Bahasa Indonesia yang natural. Jawab hanya dengan terjemahannya.\n\n'+t;
+async function upload(f){const bm=await createImageBitmap(f),k=Math.min(1,480/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+function dropCover(){}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'secuil',books,vocab,stats})],{type:'application/json'}));a.download='secuil-cadangan.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function restore(f){try{const d=JSON.parse(await f.text());if(d.app!=='secuil')throw 0;
+  for(const[id,b]of Object.entries(d.books||{}))if(/^b\d+$/.test(id)&&typeof b.title==='string'&&typeof b.text==='string')books[id]={...b,at:+b.at||0,look:b.look==null?undefined:+b.look||0};
+  for(const[id,v]of Object.entries(d.vocab||{}))if(/^v\d+$/.test(id)&&typeof v.term==='string')vocab[id]={...v,arti:String(v.arti||''),at:+v.at||0};
+  for(const[k,v]of Object.entries(d.stats?.days||{}))stats.days[k]=Math.max(stats.days[k]||0,+v||0);
+  stats.goal=+d.stats?.goal||stats.goal;saved();msg='Data berhasil dipulihkan.'}catch{msg='File cadangan tidak bisa dibaca.'}render()}
+function go(v){stop();if(v!==view)history.pushState({v,cur,kind},'');view=v;msg='';armed='';fab.hidden=true;render();scrollTo(0,0)}
+function openVocab(pre,id){back=view;editId=id||null;form={term:'',arti:'',jenis:words(pre.term).length>1?'Kalimat':'Kata',contoh:'',sumber:'',...pre};getSelection()?.removeAllRanges();go('vform')}
+const SAMPLE=[['spill the tea','membocorkan gosip','Come on, spill the tea about last night.'],['break a leg','semoga sukses','Break a leg at your audition tonight.'],['piece of cake','gampang banget','That test was a piece of cake.'],['hit the books','belajar dengan serius','I need to hit the books this weekend.'],['call it a day','sudahi dulu untuk hari ini','We are tired, so let us call it a day.']].map(([term,arti,contoh])=>({term,arti,contoh}));
+function pool(){const real=Object.values(vocab).filter(v=>v.term&&v.arti),u=new Set(real.map(v=>v.arti.toLowerCase()));return u.size>=4?{list:real,demo:false}:{list:SAMPLE,demo:true}}
+const uniq=a=>[...new Map(a.map(v=>[v.arti.toLowerCase(),v])).values()];
+function sentences(){const s=Object.values(vocab).map(v=>({s:[v.contoh,v.term].find(t=>{const n=words(t).length;return n>=3&&n<=14}),hint:v.term+(v.arti?' = '+v.arti:'')})).filter(x=>x.s);return s.length?{list:s,demo:false}:{list:SAMPLE.map(v=>({s:v.contoh,hint:v.term+' = '+v.arti})),demo:true}}
+function question(){const a=g.items[g.i].arti;g.opts=shuffle([a,...shuffle([...new Set(g.all.map(v=>v.arti))].filter(x=>x.toLowerCase()!==a.toLowerCase())).slice(0,3)]);g.picked=null}
+function scramble(){const w=words(g.items[g.i].s);let m=shuffle(w.map((t,k)=>({t,k})));if(m.map(x=>x.t).join(' ')===w.join(' '))m.reverse();g.bank=m;g.ans=[];g.res=null}
+function cards(){const hl=Object.values(books).filter(b=>!isSong(b)).flatMap(b=>{const s=sec(b);return Object.keys(b.hl||{}).map(k=>{const[i,j]=k.split('.');return{f:b.title+' · '+(s[i]?.t||'Poin '+(+i+1)),b:s[i]?.p[j]}}).filter(x=>x.b)});
+ return [...Object.values(vocab).map(v=>({f:v.term,b:v.arti+(v.contoh?'\n\n'+v.contoh:'')})),...hl]}
+function start(t){if(t==='quiz'){const p=pool();g={items:shuffle(p.list).slice(0,10),all:p.list,demo:p.demo,i:0,score:0};question()}
+ if(t==='match'){const p=pool(),it=uniq(shuffle(p.list)).slice(0,5);g={items:it,demo:p.demo,l:shuffle([...it.keys()]),r:shuffle([...it.keys()]),pick:null,done:{},miss:0}}
+ if(t==='arrange'){const p=sentences();g={items:shuffle(p.list).slice(0,8),demo:p.demo,i:0,score:0};scramble()}
+ if(t==='cards')g={items:shuffle(cards()),i:0,flip:false};g.type=t;go(t)}
+const status=()=>`<p class="mute" role="status">${esc(msg)}</p>`;
+const demo=()=>g.demo?'<p class="badge" style="display:inline-block">Pakai kata contoh. Isi Rumah Vocab supaya soalnya dari vocab-mu.</p>':'';
+const head=(t,v)=>`<div class="row between"><button data-go="${v}">Kembali</button><h2 style="margin:0">${t}</h2><span style="width:80px"></span></div>`;
+const finished=(t,s)=>`<div class="card" style="text-align:center"><div class="bob">${cuil(136)}</div><h1>Selesai! 🎉</h1><p>${s}</p><button class="pri" data-start="${t}">Main lagi</button></div>`;
+const V={
+home(){const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);
+ const week=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map((n,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const on=stats.days[day(d)];return`<div><div class="dot ${on?'on':''}">${on?'✓':d.getDate()}</div>${n}</div>`}).join('');
+ const l=list('baca'),last=l[0],today=stats.days[day()]||0,n=Object.keys(vocab).length;
+ const hi=today>=stats.goal?'Target hari ini tembus! 🎉':['Satu halaman aja dulu, yuk!','Seduh dulu, baca kemudian.','Putar lagu, petik satu kata.','Dikit-dikit jadi fasih.'][now.getDate()%4];
+ const T=(k,c,ci,t,sub)=>`<button class="big" data-go="${k}" style="--c:var(--${c});--ci:${ci}"><b>${t}</b>${sub}${icon(k)}</button>`;
+ return`<div class="banner">${DECO}<div><h1>Hai,<br>${esc(prefs.name)}!</h1><div class="bubble">${hi}</div></div><div class="bob">${cuil(108)}</div></div>
+ <div class="card lift"><div class="row between"><b>🔥 Streak ${streak()} hari</b><button data-go="stats">Progres & tema</button></div><div class="week">${week}</div><div class="bar"><i style="width:${Math.min(100,today/stats.goal*100)}%"></i></div><small class="mute">Target hari ini: ${today} dari ${stats.goal} poin</small></div>
+ <div class="card pep"><small class="mute">Semangat dari Cuil</small><p class="en" lang="en">${PEPS[pepI%PEPS.length][0]}</p><p class="mute">${PEPS[pepI%PEPS.length][1]}</p><div class="row"><button data-act="pephear">Dengarkan</button><button class="pri" data-act="pep">Kalimat lain</button></div>${status()}</div>
+ <div class="tiles">${T('baca','coral','#fff','Baca',l.length+' bacaan')}${T('lirik','grape','#fff','Lirik',list('lirik').length+' lagu')}${T('vocab','mint','#06261d','Vocab',n+' tersimpan')}${T('game','sun','#2b1c00','Game','Ayo main')}</div>
+ ${last?`<div class="now">${DECO}${cover(last[1])}<div><small>Lanjut baca</small><h2 style="margin:2px 0">${esc(last[1].title)}</h2><div class="bar"><i style="width:${prog(last[1]).pc}%"></i></div><button class="pop" data-resume="${last[0]}">Lanjutkan</button></div></div>`:''}
+ <h2>Rak kamu</h2>${l.length?`<div class="scroll">${l.slice(0,10).map(tile).join('')}</div>`:'<div class="card" style="text-align:center"><p>Rak masih kosong. Salin teks bacaanmu, lalu tambahkan di sini.</p><button class="pri" data-add="baca">Tambah bacaan pertama</button></div>'}`},
+baca(){return V.shelf('baca','Rak Buku','Tambah bacaan')},lirik(){return V.shelf('lirik','Lirik','Tambah lirik')},
+shelf(k,t,a){const l=list(k);return`${shead(k,t,l.length+(k==='lirik'?' lagu<div class="cheer">Nyanyi sambil pintar: cari satu slang hari ini.</div>':' bacaan<div class="cheer">Satu key point dulu, sisanya nyusul. Semangat!</div>'),`<button data-add="${k}">+ ${a}</button>`)}${l.length?`<input id="s" placeholder="Cari judul atau nama" aria-label="Cari"><div class="grid">${l.map(tile).join('')}</div>`:`<div class="card" style="text-align:center"><div class="bob">${cuil(120)}</div><p>${k==='lirik'?'Belum ada lagu. Tempel lirik favoritmu, lalu bedah slang dan kiasannya.':'Rak masih kosong. Salin teks bacaanmu, lalu tambahkan di sini.'}</p></div>`}`},
+add(){const d=ls.get('sc_draft_'+kind)||{},L=kind==='lirik';return`${head(L?'Tambah lirik':'Tambah bacaan',kind)}<div class="card"><label for="t">Judul</label><input id="t" value="${esc(d.t)}"><label for="a">${L?'Penyanyi':'Penulis'} (boleh kosong)</label><input id="a" value="${esc(d.a)}"><label for="cv">Gambar cover (boleh kosong)</label><input id="cv" type="file" accept="image/*">${preview?`<img src="${preview}" alt="Pratinjau cover" style="width:110px;border-radius:12px;display:block;margin-bottom:12px">`:''}<label for="x">Tempel ${L?'lirik':'teks'} di sini</label><textarea id="x" rows="13">${esc(d.x)}</textarea><p class="mute">${L?'Beri baris kosong antar bait.':'Baris "Key point 1" atau berawalan # jadi poin baru. Tanpa itu, teks dibagi otomatis.'}</p><button class="pri" data-act="add" ${busy?'disabled':''}>Simpan ke rak</button>${status()}</div>`},
+detail(){const b=books[cur],L=isSong(b),p=L?null:prog(b),mins=Math.max(1,Math.round(words(b.text).length/180));
+ return`<div class="hero" style="background:${pal(b)[2]}">${DECO}<div class="row"><button data-go="${L?'lirik':'baca'}">Kembali</button><button data-act="fav" aria-pressed="${!!b.fav}">${b.fav?'★ Favorit':'☆ Favorit'}</button></div>${cover(b)}<label class="btn" for="cv2">Ganti cover</label><input id="cv2" type="file" accept="image/*" hidden></div>${status()}
+ <div style="text-align:center"><h1>${esc(b.title)}</h1><div class="mute">${esc(b.author||'')}</div>${L?'':`<div class="bar" style="max-width:280px;margin:12px auto"><i style="width:${p.pc}%"></i></div><small class="mute">${p.pc}% selesai</small>`}</div>
+ <div class="two"><div class="card stat" style="--c:var(--sun);--ci:#2b1c00"><span>${L?'Bait':'Key points'}</span><div class="num">${L?stanzas(b).length:p.n}</div></div><div class="card stat" style="--c:var(--sky);--ci:#04263f"><span>${L?'Kata':'Waktu baca'}</span><div class="num">${L?words(b.text).length:mins+' menit'}</div></div></div>
+ ${L?'':`<div class="card"><b>Isinya</b><p>${esc(sec(b)[0].p.join(' ').slice(0,220))}${sec(b)[0].p.join(' ').length>220?'…':''}</p></div>`}
+ <div class="row" style="margin-top:16px;justify-content:center">${L?'<button class="pri" data-act="open">Bedah lirik</button>':'<button class="pop" data-act="open">Baca</button><button class="pri" data-act="listen">Dengar</button>'}<button data-act="del">${armed==='book'?'Ya, hapus':'Hapus'}</button></div>`},
+read(){const b=books[cur],s=sec(b),x=s[idx=Math.min(idx,s.length-1)],keep=$('qa')?.value??q;
+ return`<div class="row"><button data-go="detail">Kembali</button><button data-act="smaller" aria-label="Kecilkan huruf">A−</button><button data-act="bigger" aria-label="Besarkan huruf">A+</button><button data-act="rate" aria-label="Kecepatan suara">${prefs.rate}×</button></div>
+ <h2>${esc(b.title)}</h2><b style="color:var(--acc)">Poin ${idx+1} dari ${s.length}</b><div class="seg">${s.map((_,i)=>`<i class="${i<=idx?'f':''}"></i>`).join('')}</div><h2>${esc(x.t)}</h2>
+ <div class="row"><button class="pri" data-act="speak">${speaking?'Berhenti':'Dengar'}</button><button data-act="trall">Terjemahkan poin ini</button></div>${status()}
+ <p class="mute">Blok kata atau kalimat untuk menyimpannya ke Vocab.</p>
+ <article class="card read">${x.p.map((p,j)=>{const k=idx+'.'+j,on=shown.has(cur+':'+k);return`<p data-p class="${b.hl?.[k]?'hl':''}">${esc(p)}</p>${on&&b.tr?.[k]?`<div class="tr">${esc(b.tr[k])}</div>`:''}<div class="row tools"><button data-hl="${k}">${b.hl?.[k]?'Hapus stabilo':'Stabilo'}</button><button data-tr="${j}">${on?'Sembunyikan arti':'Terjemahkan'}</button><button data-pv="${j}">+ Vocab</button><a class="btn" target="_blank" rel="noopener" href="https://translate.google.com/?sl=auto&tl=id&op=translate&text=${encodeURIComponent(p.slice(0,4500))}">Google Translate</a></div>`}).join('')}</article>
+ <div class="card"><label for="qa">Tanya soal poin ini</label><input id="qa" value="${esc(keep)}" placeholder="Contoh: kasih contoh di kerjaan"><button data-act="ask">Tanya</button></div>
+ <p class="cheer mid">${idx<s.length-1?`Tinggal ${s.length-1-idx} poin lagi setelah ini. Kamu bisa!`:'Poin terakhir. Dikit lagi tamat!'}</p>
+ <div class="row between" style="margin-top:16px"><button data-act="prev" ${idx?'':'disabled'}>Sebelumnya</button><button class="pri" data-act="next">${idx<s.length-1?'Selesai, lanjut':'Selesaikan buku'}</button></div>`},
+lyric(){const b=books[cur];return`${head(esc(b.title),'detail')}<p class="cheer mid">Satu lagu, satu kata baru. Pelan-pelan, nikmati liriknya.</p><p class="mute">Ketuk satu baris untuk bedah artinya. Blok kata untuk simpan ke Vocab.</p>${status()}<div class="card">${stanzas(b).map((st,i)=>`<div class="stanza">${st.map((l,j)=>{const k=i+'.'+j,o=openLine===k;return`<div class="ln ${o?'open':''}" data-line="${k}" data-p tabindex="0">${esc(l)}</div>${o?`${shown.has(cur+':'+k)&&b.tr?.[k]?`<div class="tr">${esc(b.tr[k])}</div>`:''}<div class="row tools" style="margin:6px 0"><button data-lx="${k}">Arti & slang</button><button data-ls="${k}">Dengar</button><button data-lv="${k}">+ Vocab</button><a class="btn" target="_blank" rel="noopener" href="https://translate.google.com/?sl=auto&tl=id&op=translate&text=${encodeURIComponent(l)}">Google Translate</a></div>`:''}`}).join('')}</div>`).join('')}</div>`},
+vocab(){const all=Object.entries(vocab).sort((a,b)=>b[1].at-a[1].at),l=all.filter(([,v])=>filter==='Semua'||v.jenis===filter);
+ const C={Kata:['sky','#04263f'],Kalimat:['mint','#06261d'],Slang:['pink','#3d0a24'],Idiom:['sun','#2b1c00']};
+ return`${shead('vocab','Rumah Vocab',all.length+' tersimpan','<button data-act="newv">+ Tambah</button>')}<div class="row chips">${['Semua','Kata','Kalimat','Slang','Idiom'].map(f=>`<button data-f="${f}" class="${filter===f?'pri':''}">${f}</button>`).join('')}</div>
+ ${all.length?`<input id="s" placeholder="Cari kata atau arti" aria-label="Cari" style="margin-top:12px">`:''}
+ <div class="vgrid">${l.map(([id,v])=>{const c=C[v.jenis]||C.Kata;return`<div class="card vc" style="--c:var(--${c[0]});--ci:${c[1]}" data-title="${esc((v.term+' '+v.arti).toLowerCase())}"><span class="badge">${esc(v.jenis)}</span><div class="num" style="margin-top:8px">${esc(v.term)}</div><b>${esc(v.arti||'Belum ada arti')}</b>${v.contoh?`<p><i>${esc(v.contoh)}</i></p>`:''}${v.sumber?`<small>Dari: ${esc(v.sumber)}</small>`:''}<div class="row tools" style="margin:10px 0 0"><button data-vs="${id}">Dengar</button><button data-ve="${id}">Ubah</button><button data-vd="${id}">${armed===id?'Ya, hapus':'Hapus'}</button></div></div>`}).join('')}</div>
+ ${l.length?'':`<div class="card" style="text-align:center"><div class="bob">${cuil(120)}</div><p>Belum ada isinya. Tambah manual, atau blok kata waktu membaca.</p></div>`}`},
+vform(){return`${head(editId?'Ubah vocab':'Vocab baru',back)}<div class="card"><label for="vt">Kata, kalimat, atau slang</label><input id="vt" data-k="term" value="${esc(form.term)}"><label for="vj">Jenis</label><select id="vj" data-k="jenis">${['Kata','Kalimat','Slang','Idiom'].map(j=>`<option ${form.jenis===j?'selected':''}>${j}</option>`).join('')}</select><button class="pop" data-act="auto" style="margin-bottom:12px">Isi arti otomatis</button><br><label for="va">Arti</label><textarea id="va" data-k="arti" rows="2">${esc(form.arti)}</textarea><label for="vc">Contoh kalimat</label><textarea id="vc" data-k="contoh" rows="3">${esc(form.contoh)}</textarea><label for="vs">Sumber (buku atau lagu)</label><input id="vs" data-k="sumber" value="${esc(form.sumber)}"><button class="pri" data-act="savev">Simpan</button>${status()}</div>`},
+game(){const n=Object.keys(vocab).length,b=stats.best||{};const G=(k,c,ci,t,d)=>`<button class="game" data-start="${k}" style="--c:var(--${c});--ci:${ci}">${icon(k)}<span><b>${t}</b>${d}</span></button>`;
+ return`${shead('game','Game','Bahannya '+n+' isi Rumah Vocab')}<div class="menu">${G('quiz','grape','#fff','Tebak Arti','Pilih arti yang benar. '+(b.quiz!=null?'Rekor '+b.quiz+' benar.':''))}${G('match','mint','#06261d','Cocokkan','Pasangkan kata dan arti. '+(b.match!=null?'Rekor meleset '+b.match+'.':''))}${G('arrange','sun','#2b1c00','Susun Kalimat','Urutkan kata yang diacak.')}${G('cards','coral','#fff','Kartu Ulas','Ingat lagi vocab dan stabilomu.')}</div>`},
+quiz(){if(g.i>=g.items.length)return head('Tebak Arti','game')+finished('quiz',`Benar ${g.score} dari ${g.items.length}.`);const v=g.items[g.i];
+ return`${head('Tebak Arti','game')}${demo()}<div class="card" style="text-align:center"><small class="mute">Soal ${g.i+1} dari ${g.items.length}</small><div class="big">${esc(v.term)}</div></div>${g.opts.map((o,k)=>`<button class="opt ${g.picked==null?'':o===v.arti?'ok':g.picked===k?'no':''}" data-opt="${k}"><i style="--c:var(--${['sun','mint','pink','sky'][k]})">${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}${g.picked==null?'':'<button class="pri" data-act="qnext">Lanjut</button>'}`},
+match(){if(Object.keys(g.done).length===g.items.length)return head('Cocokkan','game')+finished('match',`Semua berpasangan, meleset ${g.miss} kali.`);
+ return`${head('Cocokkan','game')}${demo()}<p class="mute">Ketuk kata, lalu artinya.</p>${status()}<div class="cols"><div>${g.l.map(i=>`<button class="opt ${g.done[i]?'ok':g.pick===i?'pop':''}" data-l="${i}" ${g.done[i]?'disabled':''}>${esc(g.items[i].term)}</button>`).join('')}</div><div>${g.r.map(i=>`<button class="opt ${g.done[i]?'ok':''}" data-r="${i}" ${g.done[i]?'disabled':''}>${esc(g.items[i].arti)}</button>`).join('')}</div></div>`},
+arrange(){if(g.i>=g.items.length)return head('Susun Kalimat','game')+finished('arrange',`Benar ${g.score} dari ${g.items.length}.`);const it=g.items[g.i];
+ return`${head('Susun Kalimat','game')}${demo()}<div class="card"><small class="mute">Soal ${g.i+1} dari ${g.items.length} · Petunjuk: ${esc(it.hint)}</small><div class="row" style="min-height:64px;margin-top:10px">${g.ans.map((w,k)=>`<button class="pri" data-u="${k}">${esc(w.t)}</button>`).join('')}</div></div><div class="row" style="margin:14px 0">${g.bank.map((w,k)=>`<button data-w="${k}">${esc(w.t)}</button>`).join('')}</div>
+ ${g.res==null?'':`<div class="card"><b>${g.res?'Pas!':'Belum tepat.'}</b><p>${esc(it.s)}</p><button class="pri" data-act="anext">Lanjut</button></div>`}`},
+cards(){const c=g.items[g.i%(g.items.length||1)];return`${head('Kartu Ulas','game')}${c?`<p class="mute">Kartu ${g.i%g.items.length+1} dari ${g.items.length}</p><div class="card flash">${esc(g.flip?c.b:c.f)}</div><div class="row" style="margin-top:12px;justify-content:center"><button data-act="flip">Balik kartu</button><button class="pri" data-act="ncard">Berikutnya</button></div>`:'<div class="card">Belum ada kartu. Simpan vocab atau stabilo paragraf dulu.</div>'}`},
+stats(){const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return[d.toLocaleDateString('id-ID',{weekday:'long'}),stats.days[day(d)]||0]});
+ return`${head('Progres & tema','home')}<div class="card"><b>Streak ${streak()} hari</b>${days.map(([n,v])=>`<div>${n}: ${v} poin<div class="bar"><i style="width:${Math.min(100,v/stats.goal*100)}%;background:var(--${['coral','sun','mint','sky','grape','pink'][hash(n)%6]})"></i></div></div>`).join('')}</div>
+ <div class="card"><b>Target harian: ${stats.goal} poin</b><div class="row"><button data-act="less">Kurangi</button><button data-act="more">Tambah</button></div></div>
+ <div class="card"><b>Tema warna</b><div class="row" style="margin-top:8px">${Object.entries(SKINS).map(([k,s])=>`<button data-skin="${k}" class="${prefs.look===k?'pri':''}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${s.h1};box-shadow:8px 0 0 ${s.h2};margin-right:14px"></span>${s.n}</button>`).join('')}</div></div>
+ <div class="card"><label for="nm">Nama panggilan</label><input id="nm" value="${esc(prefs.name)}"></div>
+ <div class="card"><label for="key">Kunci Gemini untuk terjemahan di dalam aplikasi</label><input id="key" type="password" autocomplete="off" value="${esc(prefs.key||'')}"><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ambil kunci di Google AI Studio</a><p class="mute">Disimpan hanya di perangkat ini. Jangan dibagikan atau ditulis di repo.</p></div>
+ <div class="card"><b>Cadangan data</b><p class="mute">Untuk memindahkan isi antara HP dan tab.</p><div class="row"><button data-act="backup">Unduh cadangan</button><label class="btn" for="rs">Pulihkan dari file</label><input id="rs" type="file" accept=".json,application/json" hidden></div>${status()}</div>`}};
+const TABS=[['home','Beranda','M3 11l9-8 9 8M5 10v10h14V10'],['baca','Baca','M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14'],['lirik','Lirik','M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],['vocab','Vocab','M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],['game','Game','M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-1a5 5 0 0 1 5-5zM7 11v3M5.5 12.5h3M16 12h.01']];
+function render(){paint();if(['detail','read','lyric'].includes(view)&&!books[cur])view='home';
+ if(['quiz','match','arrange','cards'].includes(view)&&g?.type!==view)view='game';
+ const on={stats:'home',add:kind,vform:'vocab',quiz:'game',match:'game',arrange:'game',cards:'game'}[view]||(['detail','read','lyric'].includes(view)?(isSong(books[cur])?'lirik':'baca'):view);
+ document.body.dataset.s=on;const NC={home:['pink','#3d0a24'],baca:['coral','#fff'],lirik:['grape','#fff'],vocab:['mint','#06261d'],game:['sun','#2b1c00']};
+ nav.innerHTML=TABS.map(([v,n,d])=>`<button data-go="${v}" class="${on===v?'on':''}" style="--c:var(--${NC[v][0]});--ci:${NC[v][1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join('');
+ app.innerHTML=(warn?`<p class="mute" role="status">${warn}</p>`:'')+V[view]()}
+document.addEventListener('input',e=>{const t=e.target;
+ if(['t','a','x'].includes(t.id))ls.set('sc_draft_'+kind,{t:$('t').value,a:$('a').value,x:$('x').value});
+ if(t.dataset.k)form[t.dataset.k]=t.value;
+ if(t.id==='key'){prefs.key=t.value.trim();ls.set('sc_prefs',prefs)}
+ if(t.id==='nm'){prefs.name=t.value.trim()||'kamu';ls.set('sc_prefs',prefs)}
+ if(t.id==='s'){const s=t.value.toLowerCase();app.querySelectorAll('[data-title]').forEach(el=>el.hidden=!el.dataset.title.includes(s))}});
+document.addEventListener('change',async e=>{const t=e.target,f=t.files?.[0];if(!f)return;
+ if(t.id==='rs'){restore(f);t.value='';return}
+ if(t.id==='cv'){file=f;preview&&URL.revokeObjectURL(preview);preview=URL.createObjectURL(f);render()}
+ if(t.id==='cv2'){const id=cur;msg='Mengunggah cover…';render();try{const c=await upload(f);if(books[id]){const old=books[id].cover;books[id].cover=c;put(id);dropCover(old)}msg=''}catch{msg='Cover gagal diunggah. Coba gambar JPG atau PNG.'}render()}});
+let hideT;document.addEventListener('selectionchange',()=>{const s=getSelection(),t=s?.toString().trim();
+ const el=t&&s.anchorNode?.parentElement?.closest('[data-p]');
+ if(el&&t.length<=200&&['read','lyric'].includes(view)){clearTimeout(hideT);const ctx=el.textContent;sel={term:t,contoh:ctx.split(/(?<=[.!?])\s+/).find(x=>x.includes(t))||ctx.slice(0,300),sumber:books[cur].title};fab.hidden=false}
+ else{clearTimeout(hideT);hideT=setTimeout(()=>fab.hidden=true,700)}});
+fab.addEventListener('pointerdown',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.line)e.target.click()});
+document.addEventListener('click',async e=>{const el=e.target.closest('button,[data-line]');if(!el)return;
+ if(el===fab){fab.hidden=true;return sel&&openVocab(sel)}
+ const d=el.dataset,b=books[cur];
+ if(d.line){if(getSelection().toString())return;openLine=openLine===d.line?'':d.line;return render()}
+ if(d.go){if(d.go!=='detail'&&['home','baca','lirik','vocab','game'].includes(d.go))openLine='';return go(d.go)}
+ if(d.add){kind=d.add;file=null;preview='';return go('add')}
+ if(d.open){cur=d.open;return go('detail')}
+ if(d.resume){cur=d.resume;return reading()}
+ if(d.start)return start(d.start);
+ if(d.skin){prefs.look=d.skin;ls.set('sc_prefs',prefs);return render()}
+ if(d.f){filter=d.f;return render()}
+ if(d.hl){b.hl=b.hl||{};b.hl[d.hl]?delete b.hl[d.hl]:b.hl[d.hl]=1;put(cur);return render()}
+ if(d.tr!==undefined)return cached(idx+'.'+d.tr,trPrompt(sec(b)[idx].p[d.tr]));
+ if(d.pv!==undefined){const p=sec(b)[idx].p[d.pv],t=sel&&p.includes(sel.term)?sel.term:'';return openVocab({term:t,contoh:t?sel.contoh:p.slice(0,300),sumber:b.title})}
+ const line=k=>{const[i,j]=k.split('.');return stanzas(b)[i][j]};
+ if(d.lx)return cached(d.lx,'Jelaskan singkat dalam Bahasa Indonesia (maksimal 3 kalimat) arti, slang, idiom, atau kiasan pada satu baris bahasa Inggris ini. Jangan menambahkan atau melanjutkan liriknya.\n\n"'+line(d.lx)+'"');
+ if(d.ls)return say(line(d.ls));
+ if(d.lv){const l=line(d.lv),t=sel&&l.includes(sel.term)?sel.term:'';return openVocab({term:t||l,contoh:l,sumber:b.title})}
+ if(d.vs)return say(vocab[d.vs].term);
+ if(d.ve)return openVocab(vocab[d.ve],d.ve);
+ if(d.vd){if(armed!==d.vd){armed=d.vd;return render()}del(d.vd);armed='';return render()}
+ if(d.opt){if(g.picked!=null)return;g.picked=+d.opt;if(g.opts[g.picked]===g.items[g.i].arti)g.score++;return render()}
+ if(d.l){g.pick=+d.l;msg='';return render()}
+ if(d.r){if(g.pick==null){msg='Ketuk katanya dulu.';return render()}if(g.items[g.pick].arti===g.items[+d.r].arti){g.done[g.pick]=1;msg=''}else{g.miss++;msg='Belum cocok, coba lagi.'}g.pick=null;
+  if(Object.keys(g.done).length===g.items.length&&!g.demo)record('match',g.miss,(a,b)=>a<b);return render()}
+ if(d.w){if(g.res!=null)return;g.ans.push(...g.bank.splice(+d.w,1));if(!g.bank.length){g.res=g.ans.map(w=>w.t).join(' ')===words(g.items[g.i].s).join(' ');if(g.res)g.score++}return render()}
+ if(d.u){if(g.res!=null)return;g.bank.push(...g.ans.splice(+d.u,1));return render()}
+ switch(d.act){
+ case'backup':return backup();
+ case'pep':stop();pepI++;msg='';break;
+ case'pephear':return say(PEPS[pepI%PEPS.length][0]);
+ case'add':{if(busy)return;const k=kind,T=$('t').value.trim(),A=$('a').value.trim(),X=$('x').value.trim();if(!T||!X){msg='Isi judul dan teksnya dulu.';return render()}
+  if(new Blob([X]).size>200000){msg='Teksnya terlalu panjang. Pecah jadi dua.';return render()}
+  busy=true;const o={title:T,author:A,text:X,at:Date.now(),kind:k,look:Math.max(-1,...Object.values(books).map(look))+1};let bad=false;if(file){msg='Mengunggah cover…';render();try{o.cover=await upload(file)}catch{bad=true}}
+  const id='b'+Date.now();books[id]=o;put(id);ls.set('sc_draft_'+k,{});busy=false;file=null;preview='';cur=id;go('detail');if(bad){msg='Sudah tersimpan, tapi cover gagal diunggah. Coba Ganti cover.';render()}return}
+ case'open':return isSong(b)?(b.last=Date.now(),put(cur),openLine='',go('lyric')):reading();
+ case'listen':reading();return say(sec(b)[idx].p.join('\n'));
+ case'speak':if(speaking){stop();return render()}return say(sec(b)[idx].p.join('\n'));
+ case'trall':{const i=idx,id=cur;for(const[j,p]of sec(b)[i].p.entries()){if(view!=='read'||idx!==i||cur!==id)break;const k=i+'.'+j;if(books[id].tr?.[k]){shown.add(id+':'+k);render();continue}await cached(k,trPrompt(p));if(msg)break}return}
+ case'ask':{const t=$('qa').value.trim();if(!t)return;q=t;msg='Sedang dijawab…';render();try{msg=await ask('Jawab singkat dalam Bahasa Indonesia santai berdasarkan bacaan ini.\n\nBACAAN:\n'+sec(b)[idx].p.join('\n')+'\n\nPERTANYAAN: '+t)}catch{msg=aiErr()}return render()}
+ case'smaller':case'bigger':prefs.fs=Math.max(15,Math.min(28,prefs.fs+(d.act==='bigger'?2:-2)));ls.set('sc_prefs',prefs);break;
+ case'rate':prefs.rate={1:1.2,1.2:1.5,1.5:.8,.8:1}[prefs.rate]||1;ls.set('sc_prefs',prefs);stop();break;
+ case'fav':b.fav=!b.fav;put(cur);break;
+ case'prev':idx--;q='';$('qa').value='';return go('read');
+ case'next':{b.done=b.done||{};if(!b.done[idx]){b.done[idx]=1;stats.days[day()]=(stats.days[day()]||0)+1;put(cur);saveStats()}q='';$('qa').value='';if(idx<sec(b).length-1){idx++;return go('read')}return go('stats')}
+ case'del':{if(armed!=='book'){armed='book';break}const v=isSong(b)?'lirik':'baca';dropCover(b.cover);del(cur);return go(v)}
+ case'newv':return openVocab({term:''});
+ case'auto':{const term=form.term.trim();if(!term){msg='Isi katanya dulu.';break}msg='Cuil lagi cari artinya…';render();const f=form;
+  try{const out=await ask('Bantu orang Indonesia belajar bahasa Inggris. Untuk "'+term+'"'+(f.contoh?' dalam konteks: "'+f.contoh+'"':'')+', balas HANYA JSON {"arti":"arti singkat Bahasa Indonesia","jenis":"Kata atau Kalimat atau Slang atau Idiom","contoh":"satu kalimat contoh pendek bahasa Inggris buatanmu sendiri"}');
+   const j=JSON.parse(out.match(/\{[\s\S]*\}/)[0]);f.arti=String(j.arti||f.arti);if(['Kata','Kalimat','Slang','Idiom'].includes(j.jenis))f.jenis=j.jenis;f.contoh=f.contoh||String(j.contoh||'');msg='Cek lagi artinya sebelum disimpan.'}catch{msg=aiErr()}break}
+ case'savev':{if(!form.term.trim()){msg='Isi kata atau kalimatnya dulu.';break}const id=editId||'v'+Date.now();vocab[id]={...form,term:form.term.trim(),arti:form.arti.trim(),at:vocab[id]?.at||Date.now()};put(id);return history.back()}
+ case'qnext':g.i++;if(g.i<g.items.length)question();else if(!g.demo)record('quiz',g.score,(a,b)=>a>b);break;
+ case'anext':g.i++;if(g.i<g.items.length)scramble();break;
+ case'flip':g.flip=!g.flip;break;case'ncard':g.flip=false;g.i++;break;
+ case'less':stats.goal=Math.max(1,stats.goal-1);saveStats();break;case'more':stats.goal++;saveStats();break}
+ render()});
+function reading(){const b=books[cur],s=sec(b);idx=s.findIndex((_,i)=>!b.done?.[i]);if(idx<0)idx=0;q='';b.last=Date.now();put(cur);go('read')}
+function record(k,v,better){stats.best=stats.best||{};if(stats.best[k]==null||better(v,stats.best[k])){stats.best[k]=v;saveStats()}}
+addEventListener('popstate',e=>{stop();const h=e.state||{v:'home'};view=h.v;cur=h.cur??cur;kind=h.kind||kind;msg='';armed='';fab.hidden=true;render()});
+history.replaceState({v:'home'},'');
+kv('readonly',o=>o.get('all')).then(d=>{if(d){books=d.books||{};vocab=d.vocab||{};stats=d.stats||stats}render()},()=>{app.innerHTML='<h1>Secuil</h1><p>Penyimpanan browser tidak bisa dibuka. Matikan mode rahasia, lalu buka lagi.</p>'});
+navigator.storage?.persist?.();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
