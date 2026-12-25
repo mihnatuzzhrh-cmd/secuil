@@ -143,9 +143,15 @@ async function say(text){stop();if(!window.speechSynthesis){msg='Suara tidak ter
  for(const p of parts){if(!speaking||mine!==say.n)break;await new Promise(ok=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-US';u.rate=prefs.rate;u.onend=u.onerror=ok;speechSynthesis.speak(u)})}
  if(mine===say.n){speaking=false;render()}}
 async function ask(prompt){if(!prefs.key)throw 0;
- const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':prefs.key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json','x-goog-api-key':prefs.key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
  if(!r.ok)throw r.status;const t=(await r.json()).candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();if(!t)throw 0;return t}
-const aiErr=()=>prefs.key?'Gemini belum bisa dihubungi. Cek internet, kunci, atau kuotanya.':'Isi kunci Gemini dulu di Beranda → Progres & tema. Sementara itu pakai Google Translate.';
+let conn='';
+async function ping(){if(!prefs.key){conn='Isi kuncinya dulu.';return render()}
+ conn='Mengecek Gemini…';render();const t=performance.now();
+ try{await ask('Balas satu kata: siap');conn=`Tersambung. Gemini menjawab dalam ${((performance.now()-t)/1000).toFixed(1)} detik.`}
+ catch(e){conn=e===429?'Kuota habis atau terlalu sering dipakai (429). Tunggu sebentar.':[400,401,403].includes(e)?`Ditolak (${e}). Biasanya kuncinya salah atau sudah tidak aktif.`:e?.name==='TimeoutError'?'Lebih dari 30 detik tidak dijawab. Coba lagi atau ganti jaringan.':typeof e==='number'?`Gemini membalas error ${e||'kosong'}. Coba lagi nanti.`:'Tidak tersambung. Cek internet.'}
+ render()}
+const aiErr=()=>prefs.key?'Gemini belum bisa dihubungi. Cek lewat Beranda → Progres & tema → Cek koneksi Gemini.':'Isi kunci Gemini dulu di Beranda → Progres & tema. Sementara itu pakai Google Translate.';
 async function cached(key,prompt){const id=cur,b=books[id];b.tr=b.tr||{};const k=id+':'+key;
  if(b.tr[key]){shown.has(k)?shown.delete(k):shown.add(k);msg='';return render()}
  msg='Sebentar, Cuil lagi mikir…';render();
@@ -231,7 +237,7 @@ stats(){const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getD
  <div class="card"><b>Target harian: ${stats.goal} poin</b><div class="row"><button data-act="less">Kurangi</button><button data-act="more">Tambah</button></div></div>
  <div class="card"><b>Tema warna</b><div class="row" style="margin-top:8px">${Object.entries(SKINS).map(([k,s])=>`<button data-skin="${k}" class="${prefs.look===k?'pri':''}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${s.h1};box-shadow:8px 0 0 ${s.h2};margin-right:14px"></span>${s.n}</button>`).join('')}</div></div>
  <div class="card"><label for="nm">Nama panggilan</label><input id="nm" value="${esc(prefs.name)}"></div>
- <div class="card"><label for="key">Kunci Gemini untuk terjemahan di dalam aplikasi</label><input id="key" type="password" autocomplete="off" value="${esc(prefs.key||'')}"><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ambil kunci di Google AI Studio</a><p class="mute">Disimpan hanya di perangkat ini. Jangan dibagikan atau ditulis di repo.</p></div>
+ <div class="card"><label for="key">Kunci Gemini untuk terjemahan di dalam aplikasi</label><input id="key" type="password" autocomplete="off" value="${esc(prefs.key||'')}"><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ambil kunci di Google AI Studio</a><p class="mute">Disimpan hanya di perangkat ini. Jangan dibagikan atau ditulis di repo.</p><button class="pri" data-act="ping">Cek koneksi Gemini</button><p class="mute" role="status">${esc(conn)}</p></div>
  <div class="card"><b>Cadangan data</b><p class="mute">Untuk memindahkan isi antara HP dan tab.</p><div class="row"><button data-act="backup">Unduh cadangan</button><label class="btn" for="rs">Pulihkan dari file</label><input id="rs" type="file" accept=".json,application/json" hidden></div>${status()}</div>`}};
 const TABS=[['home','Beranda','M3 11l9-8 9 8M5 10v10h14V10'],['baca','Baca','M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14'],['lirik','Lirik','M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],['vocab','Vocab','M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],['game','Game','M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-1a5 5 0 0 1 5-5zM7 11v3M5.5 12.5h3M16 12h.01']];
 function render(){paint();if(['detail','read','lyric'].includes(view)&&!books[cur])view='home';
@@ -285,6 +291,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,[d
  if(d.u){if(g.res!=null)return;g.bank.push(...g.ans.splice(+d.u,1));return render()}
  switch(d.act){
  case'backup':return backup();
+ case'ping':return ping();
  case'pep':stop();pepI++;msg='';break;
  case'pephear':return say(PEPS[pepI%PEPS.length][0]);
  case'add':{if(busy)return;const k=kind,T=$('t').value.trim(),A=$('a').value.trim(),X=$('x').value.trim();if(!T||!X){msg='Isi judul dan teksnya dulu.';return render()}
@@ -294,7 +301,15 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,[d
  case'open':return isSong(b)?(b.last=Date.now(),put(cur),openLine='',go('lyric')):reading();
  case'listen':reading();return say(sec(b)[idx].p.join('\n'));
  case'speak':if(speaking){stop();return render()}return say(sec(b)[idx].p.join('\n'));
- case'trall':{const i=idx,id=cur;for(const[j,p]of sec(b)[i].p.entries()){if(view!=='read'||idx!==i||cur!==id)break;const k=i+'.'+j;if(books[id].tr?.[k]){shown.add(id+':'+k);render();continue}await cached(k,trPrompt(p));if(msg)break}return}
+ case'trall':{const i=idx,id=cur,ps=sec(b)[i].p,K=j=>i+'.'+j,todo=[...ps.keys()].filter(j=>!books[id].tr?.[K(j)]);
+  ps.forEach((p,j)=>{if(books[id].tr?.[K(j)])shown.add(id+':'+K(j))});msg='';
+  if(todo.length>1){msg='Sebentar, Cuil lagi menerjemahkan…';render();
+   try{const r=await ask('Terjemahkan tiap teks dalam array JSON ini ke Bahasa Indonesia yang natural. Balas HANYA array JSON berisi terjemahannya, urutan sama, jumlahnya '+todo.length+'.\n\n'+JSON.stringify(todo.map(j=>ps[j]))),out=JSON.parse(r.slice(r.indexOf('['),r.lastIndexOf(']')+1));
+    if(out.length!==todo.length)throw 0;
+    if(books[id]){books[id].tr={...books[id].tr};todo.forEach((j,n)=>{books[id].tr[K(j)]=String(out[n]);shown.add(id+':'+K(j))});put(id)}
+    msg='';return render()}catch{msg=''}}
+  for(const j of todo){if(view!=='read'||idx!==i||cur!==id)break;await cached(K(j),trPrompt(ps[j]));if(msg)break}
+  return render()}
  case'ask':{const t=$('qa').value.trim();if(!t)return;q=t;msg='Sedang dijawab…';render();try{msg=await ask('Jawab singkat dalam Bahasa Indonesia santai berdasarkan bacaan ini.\n\nBACAAN:\n'+sec(b)[idx].p.join('\n')+'\n\nPERTANYAAN: '+t)}catch{msg=aiErr()}return render()}
  case'smaller':case'bigger':prefs.fs=Math.max(15,Math.min(28,prefs.fs+(d.act==='bigger'?2:-2)));ls.set('sc_prefs',prefs);break;
  case'rate':prefs.rate={1:1.2,1.2:1.5,1.5:.8,.8:1}[prefs.rate]||1;ls.set('sc_prefs',prefs);stop();break;
